@@ -141,17 +141,6 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .filmnote{color:#D8D0C0;font-family:var(--sans);font-size:12.5px;margin:10px 0 0;min-height:19px;text-align:center}
 @media (prefers-reduced-motion: reduce){ .chip,.row{transition:none} }
 </style>
-
-<style>
-/* The way back to the author's site, ganeshsivasankara.com: top left of the opening screen, in this app's own
-   link colour and type. It opens in the same tab, because it goes back to the site a visitor came from. */
-.gsback{display:block}
-.gsback a{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:0 0 0 -1px;padding:0;border:0;background:none;font-family:var(--sans);font-size:15px;font-weight:600;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;color:var(--accent);text-decoration:none;-webkit-tap-highlight-color:transparent}
-.gsback a span{font-size:24px;font-weight:400;line-height:1;position:relative;top:-1px}
-.gsback a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
-@media print{.gsback{display:none!important}}
-.gsback{margin:2px 0 -8px}
-</style>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -334,7 +323,7 @@ var CREDITS = "Dr Ganesh Sivasankara · MD · FRCA · FCARCSI · Consultant Anae
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><path d="' + d + 'Z" fill="var(--accent)"/></svg>';
   }
   function renderHome(){
-    var h = $('home'); h.innerHTML = ''; h.appendChild((function(){var d=document.createElement('div');d.className='gsback';d.innerHTML='<a href="https://ganeshsivasankara.com/work.html" aria-label="Back to ganeshsivasankara.com"><span aria-hidden="true">\u2039</span>ganeshsivasankara.com</a>';return d;})());
+    var h = $('home'); h.innerHTML = '';
     var tabs = el('div', 'tabrow'); var t1 = el('button', 'tab on', 'Terms'); t1.setAttribute('aria-current', 'page'); var t3 = el('button', 'tab', 'Drill'); t3.addEventListener('click', function(){ renderDrill(null); }); var t4 = el('button', 'tab', 'Plot'); t4.addEventListener('click', function(){ renderPlot(null); }); var t5 = el('button', 'tab', 'Read order'); t5.addEventListener('click', function(){ renderRead(0, null); }); var t2 = el('button', 'tab', 'Sources'); t2.addEventListener('click', renderSources); tabs.appendChild(t1); tabs.appendChild(t3); tabs.appendChild(t4); tabs.appendChild(t5); tabs.appendChild(t2); h.appendChild(tabs);
     var mast = el('div', 'mast');
     var mk = el('span', 'mark'); mk.innerHTML = markSvg(120, 56); mast.appendChild(mk);
